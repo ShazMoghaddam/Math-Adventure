@@ -37,6 +37,7 @@ jobs:
           args: >-
             --no-progress
             --accept 200..=299,403,429,999
+            --exclude-loopback
             --exclude 'play\.google\.com'
             './*.md'
           fail: true
