@@ -1,150 +1,89 @@
-# 🐰 Math Adventure
+<a href="https://shazmoghaddam.github.io/Math-Adventure/"><img src="assets/readme/banner.png" alt="Math Adventure. Help Benny the bunny hop home with maths. Ages 4 to 11. Free on Google Play and in your browser." width="100%"></a>
 
-> **Help Benny the bunny hop home by solving maths puzzles!**
+[![Check](https://github.com/ShazMoghaddam/Math-Adventure/actions/workflows/check.yml/badge.svg)](https://github.com/ShazMoghaddam/Math-Adventure/actions/workflows/check.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-22a55a)](LICENSE)
+[![Google Play](https://img.shields.io/badge/Google_Play-free-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.shazmoghaddam.mathadventure)
+[![Play in browser](https://img.shields.io/badge/play-in_browser-fbbc04)](https://shazmoghaddam.github.io/Math-Adventure/)
 
-A free, offline-capable maths game for children aged 4–9. No ads, no accounts, no data collection — just fun learning.
+# Math Adventure
 
-🎮 **[Play now →](https://ShazMoghaddam.github.io/Math-Adventure)**
+Help Benny the bunny hop home by solving maths puzzles. A maths game for children aged 4 to 11, with six worlds that grow from counting to division. It's free, with no ads, no accounts and no data collected.
 
----
+<a href="https://play.google.com/store/apps/details?id=com.shazmoghaddam.mathadventure"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
 
-## 🌍 Worlds
+**[Play in your browser →](https://shazmoghaddam.github.io/Math-Adventure/)**
+
+## Worlds
 
 | World | Topic | Ages |
-|-------|-------|------|
-| 🌿 Clover Meadow | Counting & subitising | 4–6 |
-| 🌻 Sunflower Fields | Addition | 5–7 |
-| 🍁 Autumn Forest | Subtraction | 6–8 |
-| 💎 Crystal Peak | Mixed + place value | 7–9 |
-| 🏔️ Number Mountain | Times tables | 8–10 |
-| 🌊 River Divide | Division | 9–11 |
+| --- | --- | --- |
+| Clover Meadow | Counting and subitising | 4 to 6 |
+| Sunflower Fields | Addition | 5 to 7 |
+| Autumn Forest | Subtraction | 6 to 8 |
+| Crystal Peak | Mixed and place value | 7 to 9 |
+| Number Mountain | Times tables | 8 to 10 |
+| River Divide | Division | 9 to 11 |
 
-Each world has 5 questions per round, adaptive difficulty, word problems, and a collectible badge. An optional ⏱ Time Trial mode adds extra challenge.
+Each round has 5 questions, and every world has its own badge to collect. An optional Time Trial mode adds extra challenge.
 
----
+## Features
 
-## ✨ Features
+- **Adaptive difficulty:** questions get harder or easier depending on how the player is doing
+- **Lots of question types:** dice patterns, number lines, arrays, word problems, missing numbers, estimation, fact families, place value, and division with remainders
+- **Streaks:** build combos for score multipliers and Benny animations
+- **Review mode:** see the questions you missed after each level
+- **Trophy room:** collect badges and carrots across sessions
+- **Works offline** and installs like an app on any phone or tablet
+- **Accessible:** screen reader announcements, ARIA live regions and reduced-motion support
 
-- **Adaptive difficulty** — questions get harder or easier based on performance
-- **Diverse question types** — dice patterns, number lines, arrays, word problems, missing numbers, estimation, fact families, place value, division with remainders
-- **Streak system** — build combos for score multipliers and Benny animations
-- **Review mode** — see missed questions after each level
-- **Trophy room** — collect badges and carrots across sessions
-- **Fully offline** — works as a PWA, installable on any phone or tablet
-- **Accessible** — ARIA live regions, reduced-motion support, screen-reader announcements
-- **No data collected** — progress saved to device only
+## How it's built
 
----
+Plain HTML, CSS and JavaScript with no build step. It's a Progressive Web App (PWA), packaged for Google Play with [PWABuilder](https://www.pwabuilder.com/).
 
-## 📁 File Structure
+| File | What it does |
+| --- | --- |
+| `index.html` | Page layout and screens |
+| `script.js` | All game logic |
+| `style.css` | All styles |
+| `manifest.json` | App name, colours and icons for installing |
+| `sw.js` | Service worker that caches the game for offline play |
+| `icons/` | App icons from 72 to 512 px |
+| `privacy-policy.html` | Privacy policy, linked from the Play Store listing |
+| `store/`, `docs/` | Google Play feature graphic and launch checklist |
 
-```
-math-adventure/
-├── index.html          # Main game
-├── script.js           # All game logic
-├── style.css           # All styles
-├── manifest.json       # PWA manifest
-├── sw.js               # Service worker (offline support)
-├── privacy-policy.html # Privacy policy
-└── icons/              # App icons (see below)
-    ├── icon-72.png
-    ├── icon-96.png
-    ├── icon-128.png
-    ├── icon-144.png
-    ├── icon-152.png
-    ├── icon-192.png    ← also used as Apple Touch Icon
-    ├── icon-384.png
-    └── icon-512.png
-```
+Progress is saved in `localStorage` on the player's device only.
 
----
+## Run it locally
 
-## 🚀 Deployment (GitHub Pages)
-
-1. Fork or clone this repository
-2. Go to **Settings → Pages**
-3. Set Source to **Deploy from a branch** → `main` → `/ (root)`
-4. Click **Save**
-5. Your game will be live at `https://[your-username].github.io/Math-Adventure` within a minute or two
-
-> ⚠️ If you rename the repository, update `"start_url"` in `manifest.json` to match.
-
----
-
-## 🖼️ Icons
-
-The `icons/` folder is not included in this repo — you need to create your own icon set before deploying.
-
-**Required sizes:** 72 · 96 · 128 · 144 · 152 · 192 · 384 · 512 px (all PNG)
-
-**Recommended tools:**
-- [PWABuilder Image Generator](https://www.pwabuilder.com/imageGenerator) — paste one 512×512 image, downloads all sizes
-- [RealFaviconGenerator](https://realfavicongenerator.net) — also generates the Apple Touch Icon and favicon.ico
-
-For the 192px and 512px icons, also create **maskable** versions with ~20% padding around the icon so Android adaptive icons don't crop the artwork. [Maskable.app](https://maskable.app/editor) is a free editor for this.
-
----
-
-## 🔧 Local Development
-
-No build step required — it's plain HTML, CSS, and JS.
+The service worker needs a local server, so `index.html` won't fully work if you open it straight from disk.
 
 ```bash
-# Clone the repo
 git clone https://github.com/ShazMoghaddam/Math-Adventure.git
 cd Math-Adventure
-
-# Serve locally (service worker requires a server, not file://)
-npx serve .
-# or
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080` in your browser.
+Then open <http://localhost:8080>.
 
-> Note: The service worker only activates over HTTPS or `localhost`. Use one of the above servers rather than opening `index.html` directly.
+**Releasing an update:** change `CACHE_VERSION` in `sw.js` (for example `math-adventure-v3`) so returning players get the new version instead of the cached one.
 
----
+**Renaming the repo:** `start_url` in `manifest.json` includes `/Math-Adventure/`, so update it to match the new name.
 
-## 📱 Installing as an App
+## Roadmap
 
-**On Android (Chrome):**
-Tap the three-dot menu → *Add to Home Screen*
+- iOS App Store release (via Capacitor)
+- Spanish and French translations
+- A progress dashboard for parents and teachers
 
-**On iPhone/iPad (Safari):**
-Tap the Share button → *Add to Home Screen*
+## Privacy
 
-Once installed, the game runs fullscreen and works completely offline.
+Math Adventure collects nothing. There are no accounts, analytics, ads or tracking, and progress never leaves the device. See the [privacy policy](https://shazmoghaddam.github.io/Math-Adventure/privacy-policy.html).
 
----
+## Licence
 
-## 🔒 Privacy
-
-Math Adventure collects no personal data. Game progress is stored only on the player's device using `localStorage`.
-
-Full details: [Privacy Policy](https://ShazMoghaddam.github.io/Math-Adventure/privacy-policy.html)
+[MIT](LICENSE). See [CHANGELOG.md](CHANGELOG.md) for what's changed.
 
 ---
 
-## 📋 Roadmap
-
-- [ ] Icon set & maskable icons
-- [ ] App Store screenshots
-- [ ] Google Play release (via PWABuilder)
-- [ ] iOS App Store release (via Capacitor)
-- [ ] Localisation (Spanish, French)
-- [ ] Parent/teacher progress dashboard
-
----
-
-## 👩‍💻 Author
-
-Made with 🥕 by **Shaz Moghaddam**
-📧 shaz.moghaddam@gmail.com
-🌐 [ShazMoghaddam.github.io](https://ShazMoghaddam.github.io/)
-
----
-
-## 📄 Licence
-
-Released under the [MIT licence](./LICENSE). Free to use, change and share, including commercially, as long as the licence and copyright notice stay with it.
+Created by **Shaz Moghaddam** · London\
+[Website](https://shazmoghaddam.github.io/) · [LinkedIn](https://www.linkedin.com/in/shazmoghaddam/)

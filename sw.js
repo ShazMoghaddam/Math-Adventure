@@ -4,7 +4,7 @@
    offline play. Bump CACHE_VERSION to force update.
 ════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'math-adventure-v1';
+const CACHE_VERSION = 'math-adventure-v2';
 
 const CORE_ASSETS = [
   './',
